@@ -1,0 +1,14 @@
+<%- include("includes/head.ejs") %>
+<body>
+	<p><%= dataofuser.name %></p>
+	<button><%= dataofuser.followers %></button>
+		<button><%= dataofuser.following %></button>
+		<% for(post of dataofuser.posts) { %>
+			<img src="<%= post.image %>" alt="nothing" />
+			<p><%= post.like %></p>
+						<p><%= post.comments %></p>
+			<% } %>
+
+<script src="/additional.js"></script>
+</body>
+</html>

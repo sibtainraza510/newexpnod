@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<h1>QUORA POSTS</h1>
+	
+	<% for(post of posts) { %>
+		<div class="post">
+					<p><%= post.id %></p>	
+
+		<p><%= post.name %></p>	
+		<p><%= post.content %></p>	
+		<a href="http://localhost:8080/posts/<%= post.id %>">see a post</a>
+				<a href="http://localhost:8080/posts/<%= post.id %>/edit">edit a post</a>
+
+			
+				<form method="post" action="/posts/<%= post.id %>?_method=DELETE">
+					<button>delete this post</button>
+				</form>
+
+		</div>
+	<% } %>
+
+	<a href="http://localhost:8080/posts/new"> create a post</a>
+	
+	<script src="other.js"></script>
+</body>
+</html>
